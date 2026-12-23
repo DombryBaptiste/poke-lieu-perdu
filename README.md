@@ -33,3 +33,7 @@ Dans `data/lieux.js`, copie le bloc `sinnoh`, change sa clé (par exemple `kanto
 - Le record de chaque région est enregistré dans ton navigateur.
 
 Les réglages se trouvent en haut de `game.js` : `ZOOMS`, `MULTS`, `PERFECT` et `DECAY`.
+
+## Sources
+
+La carte et les captures de Sinnoh viennent de [Poképédia](https://www.pokepedia.fr/Sinnoh). Pokémon et ses images appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Ce jeu est un projet de fan non officiel.
