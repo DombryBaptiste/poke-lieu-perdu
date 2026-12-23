@@ -6,6 +6,7 @@
   const MULTS = [1, 0.85, 0.7, 0.55];       // gain max selon le nombre de dézooms
   const MAX_PTS = 1000;                     // points max par photo
   const PERFECT = 1.5;                      // distance (en % de carte) considérée "dans le mille"
+  const MAP_ZOOM_MAX = 5;                   // zoom maximum sur la carte
   const DECAY = 7;                          // plus c'est grand, plus le score est indulgent
 
   const REGIONS = window.REGIONS || {};
@@ -60,9 +61,108 @@
   function fitMap(img) {
     img.addEventListener("load", () => {
       if (img.naturalWidth && img.naturalHeight) {
-        img.parentElement.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
+        img.closest(".map").style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
       }
     });
+  }
+
+  // zoom et déplacement sur une carte : molette, pincement, boutons, glisser
+  function zoomableMap(map) {
+    const view = map.querySelector(".map-view");
+    const inner = map.querySelector(".map-inner");
+    const pointers = new Map();             // doigts / souris posés sur la carte
+    let z = 1, x = 0, y = 0;                // x, y : décalage, en fraction de la vue
+    let start = null, moved = false;
+
+    const controls = document.createElement("div");
+    controls.className = "map-zoom";
+    const button = (text, label, action) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      b.title = label;
+      b.setAttribute("aria-label", label);
+      b.addEventListener("click", action);
+      controls.append(b);
+      return b;
+    };
+    const plus = button("+", "Zoomer sur la carte", () => zoomAt(z * 1.5, 0.5, 0.5));
+    const minus = button("−", "Dézoomer la carte", () => zoomAt(z / 1.5, 0.5, 0.5));
+    controls.addEventListener("click", (e) => e.stopPropagation()); // ne place pas de repère
+    map.append(controls);
+
+    function render() {
+      x = Math.min(0, Math.max(1 - z, x));  // la carte remplit toujours la vue
+      y = Math.min(0, Math.max(1 - z, y));
+      inner.style.width = inner.style.height = z * 100 + "%";
+      inner.style.left = x * 100 + "%";
+      inner.style.top = y * 100 + "%";
+      view.classList.toggle("zoomed", z > 1);
+      plus.disabled = z >= MAP_ZOOM_MAX;
+      minus.disabled = z <= 1;
+    }
+
+    // zoome en gardant fixe le point (px, py) de la vue
+    function zoomAt(newZ, px, py) {
+      newZ = Math.min(MAP_ZOOM_MAX, Math.max(1, newZ));
+      x = px - ((px - x) * newZ) / z;
+      y = py - ((py - y) * newZ) / z;
+      z = newZ;
+      render();
+    }
+
+    function inView(p) {
+      const r = view.getBoundingClientRect();
+      return { x: (p.clientX - r.left) / r.width, y: (p.clientY - r.top) / r.height };
+    }
+
+    // centre des doigts et écart entre eux
+    function gesture() {
+      const [a, b = a] = [...pointers.values()];
+      const p = inView({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 });
+      return { ...p, gap: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+    }
+
+    view.addEventListener("wheel", (e) => {
+      const before = z, p = inView(e);
+      const delta = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+      zoomAt(z * Math.exp(-delta * 0.002), p.x, p.y);
+      if (z !== before) e.preventDefault(); // sinon la page défile normalement
+    }, { passive: false });
+
+    view.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      if (!pointers.size) { moved = false; start = e; }
+      pointers.set(e.pointerId, e);
+      if (pointers.size > 1) moved = true;
+    });
+    view.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId) || pointers.size > 2) return;
+      if (!moved) {
+        if (z === 1 || Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 6) return;
+        moved = true;
+      }
+      view.setPointerCapture(e.pointerId);
+      view.classList.add("dragging");
+      const a = gesture();
+      pointers.set(e.pointerId, e);
+      const b = gesture();
+      x += b.x - a.x;
+      y += b.y - a.y;
+      zoomAt(a.gap && b.gap ? (z * b.gap) / a.gap : z, b.x, b.y);
+    });
+    const release = (e) => {
+      pointers.delete(e.pointerId);
+      if (!pointers.size) view.classList.remove("dragging");
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    // un glissement ne doit pas placer de repère
+    view.addEventListener("click", (e) => { if (moved) e.stopPropagation(); });
+
+    const reset = () => { z = 1; x = y = 0; render(); };
+    reset();
+    return { reset };
   }
 
   // distance en % de la plus grande dimension de la carte
@@ -160,6 +260,7 @@
 
     $("map-markers").innerHTML = "";
     $("map-svg").innerHTML = "";
+    mapZoom.reset();
     $("btn-validate").disabled = true;
     $("btn-validate").parentElement.classList.remove("hidden");
     $("round-result").classList.add("hidden");
@@ -210,6 +311,7 @@
     $("map-svg").innerHTML =
       `<line x1="${g.x}" y1="${g.y}" x2="${truth.x}" y2="${truth.y}"></line>`;
     addMarker($("map-markers"), truth, "truth", lieu.nom);
+    mapZoom.reset();                        // montre le repère et la réponse ensemble
     applyZoom();
 
     $("result-title").textContent = verdict(d);
@@ -271,6 +373,7 @@
   function loadEditorRegion() {
     const id = $("ed-region").value;
     $("ed-map-img").src = edRegion().carte;
+    edMapZoom.reset();
     Object.assign(ed, { point: null, focus: null, added: [] });
     $("ed-name").value = "";
     $("ed-image").value = `images/${id}/lieux/`;
@@ -338,6 +441,8 @@
   // ---------- branchements ----------
   fitMap($("map-img"));
   fitMap($("ed-map-img"));
+  const mapZoom = zoomableMap($("map"));
+  const edMapZoom = zoomableMap($("ed-map"));
 
   $("logo").addEventListener("click", goHome);
   $("select-region").addEventListener("change", updateHome);

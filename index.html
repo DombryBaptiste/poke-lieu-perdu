@@ -46,6 +46,7 @@
             <li>Une photo zoomée d'un lieu s'affiche : clique sur la carte là où tu penses qu'elle a été prise, puis valide.</li>
             <li>Plus tu es proche, plus tu marques de points (1000 max par photo).</li>
             <li>Tu peux dézoomer la photo pour avoir plus d'indices, mais ton gain maximum baisse.</li>
+            <li>Tu peux zoomer sur la carte autant que tu veux : ça ne coûte aucun point.</li>
           </ul>
         </details>
         <button id="btn-editor" class="btn ghost">Mode éditeur (ajouter des lieux)</button>
@@ -75,13 +76,17 @@
         <div class="panel">
           <h2>La carte</h2>
           <div class="map" id="map">
-            <img id="map-img" alt="Carte de la région" draggable="false">
-            <svg id="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-            <div id="map-markers" class="layer"></div>
+            <div class="map-view">
+              <div class="map-inner">
+                <img id="map-img" alt="Carte de la région" draggable="false">
+                <svg id="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <div id="map-markers" class="layer"></div>
+              </div>
+            </div>
           </div>
           <div class="tools">
             <button id="btn-validate" class="btn primary big" disabled>Valider</button>
-            <span class="info">Clique sur la carte pour placer ton repère</span>
+            <span class="info">Clique sur la carte pour placer ton repère. Molette ou + / − pour zoomer, glisse pour te déplacer.</span>
           </div>
         </div>
       </div>
@@ -136,8 +141,12 @@
         <div class="panel">
           <h2>Clique pour placer le lieu</h2>
           <div class="map" id="ed-map">
-            <img id="ed-map-img" alt="Carte de la région" draggable="false">
-            <div id="ed-markers" class="layer"></div>
+            <div class="map-view">
+              <div class="map-inner">
+                <img id="ed-map-img" alt="Carte de la région" draggable="false">
+                <div id="ed-markers" class="layer"></div>
+              </div>
+            </div>
           </div>
           <p class="info legend">
             <span class="dot existing"></span> déjà dans lieux.js

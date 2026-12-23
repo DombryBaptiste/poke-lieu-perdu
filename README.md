@@ -8,6 +8,8 @@ Ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est 
 
 Deux régions sont prêtes à jouer : **Sinnoh** (42 captures dans 20 lieux) et **Unys** (48 captures dans 22 lieux).
 
+Sur la carte, tu peux zoomer avec la molette, en pinçant avec deux doigts ou avec les boutons + et −, et te déplacer en glissant. Zoomer sur la carte ne coûte pas de points.
+
 ## Ajouter Sinnoh
 
 1. Mets une carte de Sinnoh dans `images/sinnoh/carte.png`.
@@ -32,7 +34,7 @@ Dans `data/lieux.js`, copie le bloc `sinnoh`, change sa clé (par exemple `kanto
 - Chaque dézoom de la photo baisse le gain maximum : 1000, puis 850, 700 et 550 points.
 - Le record de chaque région est enregistré dans ton navigateur.
 
-Les réglages se trouvent en haut de `game.js` : `ZOOMS`, `MULTS`, `PERFECT` et `DECAY`.
+Les réglages se trouvent en haut de `game.js` : `ZOOMS`, `MULTS`, `PERFECT`, `DECAY` et `MAP_ZOOM_MAX`.
 
 ## Sources
 
