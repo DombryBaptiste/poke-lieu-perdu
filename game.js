@@ -454,6 +454,9 @@
   $("btn-replay").addEventListener("click", () => startGame(game && game.id));
   $("btn-home").addEventListener("click", goHome);
 
+  // l'éditeur n'est proposé qu'en local, pas sur le site en ligne
+  const isLocal = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  if (isLocal) $("btn-editor").classList.remove("hidden");
   $("btn-editor").addEventListener("click", openEditor);
   $("ed-region").addEventListener("change", loadEditorRegion);
   $("ed-image").addEventListener("input", updatePreview);

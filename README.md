@@ -14,7 +14,7 @@ Sur la carte, tu peux zoomer avec la molette, en pinçant avec deux doigts ou av
 
 1. Mets une carte de Sinnoh dans `images/sinnoh/carte.png`.
 2. Mets tes captures d'écran dans `images/sinnoh/lieux/` (par exemple `bonaugure.png`).
-3. Ouvre le site et clique sur **Mode éditeur** :
+3. Ouvre `index.html` sur ton PC et clique sur **Mode éditeur** (le bouton est caché sur le site en ligne) :
    - choisis la région Sinnoh ;
    - clique sur la carte, à l'endroit du lieu ;
    - tape son nom et le chemin de l'image ;
