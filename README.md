@@ -6,7 +6,7 @@ Un mini GeoGuessr Pokémon : une photo zoomée d'un lieu s'affiche, et il faut c
 
 Ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est nécessaire.
 
-La région **Sinnoh** est prête à jouer : 42 captures dans 20 lieux.
+Deux régions sont prêtes à jouer : **Sinnoh** (42 captures dans 20 lieux) et **Unys** (48 captures dans 22 lieux).
 
 ## Ajouter Sinnoh
 
@@ -36,4 +36,4 @@ Les réglages se trouvent en haut de `game.js` : `ZOOMS`, `MULTS`, `PERFECT` et 
 
 ## Sources
 
-La carte et les captures de Sinnoh viennent de [Poképédia](https://www.pokepedia.fr/Sinnoh). Pokémon et ses images appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Ce jeu est un projet de fan non officiel.
+Les cartes et les captures viennent de Poképédia : [Sinnoh](https://www.pokepedia.fr/Sinnoh) et [Unys](https://www.pokepedia.fr/Unys). Pokémon et ses images appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Ce jeu est un projet de fan non officiel.
