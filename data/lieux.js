@@ -62,17 +62,4 @@ window.REGIONS = {
       { nom: "Célestia", image: "images/sinnoh/lieux/42.png", x: 52.7, y: 39.8 },
     ],
   },
-
-  // Région de démonstration pour tester le jeu sans images Pokémon.
-  // Tu pourras la supprimer quand Sinnoh sera rempli.
-  demo: {
-    nom: "Démo (île test)",
-    carte: "images/demo/carte.svg",
-    lieux: [
-      { nom: "Le lac tranquille", image: "images/demo/lac.svg", x: 30, y: 36.7 },
-      { nom: "Le mont enneigé", image: "images/demo/montagne.svg", x: 67.5, y: 31 },
-      { nom: "La forêt sombre", image: "images/demo/foret.svg", x: 27.5, y: 70 },
-      { nom: "Le village du port", image: "images/demo/village.svg", x: 70, y: 73.3 },
-    ],
-  },
 };

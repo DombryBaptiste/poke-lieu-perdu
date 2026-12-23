@@ -6,7 +6,7 @@ Un mini GeoGuessr Pokémon : une photo zoomée d'un lieu s'affiche, et il faut c
 
 Ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est nécessaire.
 
-La région **Démo** marche tout de suite. Elle sert à tester le jeu avant d'ajouter les images de Sinnoh.
+La région **Sinnoh** est prête à jouer : 42 captures dans 20 lieux.
 
 ## Ajouter Sinnoh
 
